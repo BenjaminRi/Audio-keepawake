@@ -58,7 +58,7 @@ int main(int argc, char* argv[]) {
     }
 
     char dev_name[64];
-    snprintf(dev_name, sizeof(dev_name), "Steinberg UR22mkII  Analog Stereo");
+    snprintf(dev_name, sizeof(dev_name), "Steinberg UR22mkII  Stereo Output");
     // snprintf(dev_name, sizeof(dev_name), "Logitech Stereo H650e Analog Stereo");
 
     uint32_t callback_delay_ms = 1200000; // 1'200'000 = 20 minutes
