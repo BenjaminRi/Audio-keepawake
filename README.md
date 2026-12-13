@@ -6,21 +6,31 @@ This application is a GUI-less cross-platform implementation of [Rokit Monitor A
 
 # How to use
 
-Please note that, depending on your use-case, you will have to fine-tune some parameters in the C code, namely the audio device name that should be kept awake (`audio->dev_name`) and other properties like how long the interval is between playing the inaudible sounds (`audio->callback_delay_ms`).
-
-To build, pre-requisites are `gcc` and SDL2 development libraries, which can be obtained with:
+On Ubuntu or Debian releases that provide `libsdl3-dev`, install the build tools and SDL3 development libraries:
 
 ```sh
-sudo apt install build-essential
-sudo apt install libsdl2-dev
-sudo apt install libsdl2-mixer-dev
+sudo apt update
+sudo apt install build-essential cmake libsdl3-dev
 ```
 
-Then, on Linux with `systemd`, simply running:
+Before building, set `dev_name` in [src/main.c](src/main.c) to the exact name of the playback device you want to keep awake. You can also change `callback_delay_ms`, the interval between sounds (20 minutes by default).
+
+From the repository root, generate the Makefile with CMake and build the application:
 
 ```sh
-./build.sh
+cmake -B build
+make -C build
+```
+
+To run it in the foreground:
+
+```sh
+./build/audio-keepawake
+```
+
+Alternatively, on systems using systemd, run the installer from the repository root **without sudo**. It installs the binary for your user and enables and starts the user service:
+
+```sh
 ./install.sh
+systemctl --user status audio-keepawake.service
 ```
-
-will do the job (installs the application for the current user).
