@@ -51,6 +51,22 @@ uint32_t timer_callback(void* userdata, SDL_TimerID timerID, uint32_t interval) 
 }
 
 int main(int argc, char* argv[]) {
+    // According to the official WirePlumber documentation, when an application
+    // explicitly requests a device that happens to be the current default
+    // device, WirePlumber can treat that request as though no explicit device
+    // was specified.
+    //
+    // When the default device subsequently changes, WirePlumber moves the
+    // stream to the new default.
+    //
+    // We only want to play audio through one specific device, so this behavior
+    // interferes with our intended functionality.
+    //
+    // To disable this WirePlumber behavior, we must set the following property:
+    SDL_setenv_unsafe("PIPEWIRE_PROPS", "{ node.dont-move = true }", 1);
+
+    SDL_SetAppMetadata("Audio Keepawake", NULL, NULL);
+
     if (!SDL_Init(SDL_INIT_AUDIO)) {
         fprintf(stderr, "SDL_Init Error: %s", SDL_GetError());
         SDL_Quit();
